@@ -1,0 +1,208 @@
+/* Hero Section Styles */
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(../Images/1.1.jpeg);
+    background-size: cover;
+    background-position: center;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+/* Ensure no underlines on any links */
+a, a:hover, a:focus, a:active {
+    text-decoration: none !important;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 0 20px;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Featured Products Animation */
+.product-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+    z-index: 1;
+}
+
+.product-card:hover::before {
+    left: 100%;
+}
+
+/* 3D Effect for Product Cards */
+.product-card {
+    perspective: 1000px;
+}
+
+.product-image {
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.product-card:hover .product-image {
+    transform: rotateY(10deg);
+}
+
+/* Categories Section Animation */
+.category-card {
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+    transform: scale(1.03);
+}
+
+.category-info {
+    transform: translateY(20px);
+    opacity: 0.9;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.category-card:hover .category-info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Brands Section Animation */
+.brand-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Compare Section Animation */
+.compare-image img {
+    transition: transform 0.5s ease;
+}
+
+.compare-container:hover .compare-image img {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Store Locator Animation */
+.store-map {
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.store-map:hover {
+    transform: scale(1.02);
+}
+
+.store-info li {
+    transition: transform 0.3s ease;
+}
+
+.store-info li:hover {
+    transform: translateX(5px);
+}
+
+/* Testimonials Animation */
+.testimonial-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Newsletter Animation */
+.newsletter-form input {
+    transition: box-shadow 0.3s ease;
+}
+
+.newsletter-form input:focus {
+    box-shadow: 0 0 0 3px rgba(49, 229, 17, 0.3);
+}
+
+/* Responsive Styles for Home Page */
+@media (max-width: 1024px) {
+    .hero {
+        height: 500px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        height: 350px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+}

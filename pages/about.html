@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - StackFit</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-section {
+            padding: 60px 0;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .about-header h1:hover {
+            color: #ff5733;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-member:hover .member-info h3 {
+            color: #ff5733;
+        }
+        
+        .team-member:hover .member-info p {
+            color: #333;
+        }
+        
+        .about-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .about-image:hover {
+            transform: translateY(-10px);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .mission-values {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            margin-bottom: 60px;
+        }
+        
+        .mission-values-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .mission-values-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .mission-values-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .mission-values-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .value-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .team-section {
+            padding: 60px 0;
+        }
+        
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .team-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .team-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .team-header p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-image {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .member-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .member-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .member-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: #f5f5f5;
+            color: #333;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .member-social a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-values-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .mission-values-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html"><h1>StackFit</h1></a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-icons">
+                <!-- <div class="icon-link" id="wishlist-link" style="display:none;"><a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a></div>
+                <div class="icon-link" id="cart-link" style="display:inline-block;"><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></div> -->
+                <div class="icon-link" id="account-link" style="display:none;"><a href="account.html"><i class="fas fa-user-circle"></i> Account</a></div>
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    var username = localStorage.getItem('stackfit_username');
+                    var loginLink = document.getElementById('login-link');
+                    var wishlistLink = document.getElementById('wishlist-link');
+                    var cartLink = document.getElementById('cart-link');
+
+                    if (username) {
+                        if (loginLink) loginLink.style.display = 'none';
+                        if (wishlistLink) {
+                            wishlistLink.style.display = 'inline-block';
+                            wishlistLink.href = 'wishlist.html';
+                            wishlistLink.addEventListener('click', function(event) {
+                                event.preventDefault();
+                                window.location.href = 'wishlist.html';
+                            });
+                        }
+                        if (cartLink) {
+                            cartLink.style.display = 'inline-block';
+                            cartLink.href = 'cart.html';
+                            cartLink.addEventListener('click', function(event) {
+                                event.preventDefault();
+                                window.location.href = 'cart.html';
+                            });
+                        }
+                    } else {
+                        if (loginLink) loginLink.style.display = 'inline-block';
+                        if (wishlistLink) wishlistLink.style.display = 'none';
+                        if (cartLink) cartLink.style.display = 'none';
+                    }
+                });
+            </script>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="categories/shoes.html">Shoes</a>
+                        <a href="categories/sportswear.html">Sportswear</a>
+                        <a href="categories/accessories.html">Accessories</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Brands <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="brands/nike.html">Nike</a>
+                        <a href="brands/adidas.html">Adidas</a>
+                        <a href="brands/puma.html">Puma</a>
+                        <a href="brands/campus.html">Campus</a>
+                    </div>
+                </li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Title Section -->
+    <section class="page-title">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span class="separator"><i class="fas fa-chevron-right"></i></span>
+                <span class="current">About Us</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-header">
+                <h1>About StackFit</h1>
+                <p>Your ultimate destination for comparing and finding the perfect sportswear and fitness equipment. We're passionate about helping you make informed decisions with our comprehensive product comparison platform.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="../Images/3.jpeg" alt="StackFit Comparison Platform">
+                </div>
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2025, StackFit was born from a simple idea: to create a powerful comparison platform where fitness enthusiasts could easily compare and analyze products from all their favorite brands in one place.</p>
+                    <p>What sets us apart is our advanced product comparison engine, allowing you to make informed decisions by comparing products across different brands based on features, specifications, prices, and authentic customer reviews.</p>
+                    <p>What began as a vision early in 2025 has quickly evolved into a comprehensive product comparison platform. With the launch of our website this year, we've made it easier than ever for fitness enthusiasts across India to make smart purchasing decisions through detailed product comparisons and analysis. Our commitment to providing accurate, unbiased comparisons and customer satisfaction remains at the core of everything we do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mission & Values Section -->
+    <section class="mission-values">
+        <div class="mission-values-container">
+            <div class="mission-values-header">
+                <h2>Our Mission & Values</h2>
+            </div>
+            
+            <div class="mission-values-content">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To empower individuals in their fitness journey by providing comprehensive product comparisons and analysis, helping them make informed decisions about their sportswear and equipment purchases.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To become India's most trusted product comparison platform for fitness enthusiasts, known for our detailed analysis, accurate comparisons, and unbiased product recommendations.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Our Values</h3>
+                    <p>Accuracy, Transparency, Innovation in Comparison Technology, User-Centric Analysis, and Unbiased Product Recommendations guide every feature we develop.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="team-container">
+            <div class="team-header">
+                <h2>Meet Our Team</h2>
+                <p>The passionate individuals behind StackFit who work tirelessly to bring you the most accurate and comprehensive product comparisons.</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Dipansu.jpg" alt="Dipansu Pradhan">
+                    </div>
+                    <div class="member-info">
+                        <h3>Dipansu Pradhan</h3>
+                        <p>Database Developer</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Arpit.jpeg" alt="Arpit Srichandan Behera">
+                    </div>
+                    <div class="member-info">
+                        <h3>Arpit Srichandan Behera</h3>
+                        <p>Frontend Developer</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Biswo1.jpg" alt="Biswojit Sahoo">
+                    </div>
+                    <div class="member-info">
+                        <h3>Biswojit Sahoo</h3>
+                        <p>Backend Developer</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Asmit.jpg" alt="Asmit Patra">
+                    </div>
+                    <div class="member-info">
+                        <h3>Asmit Patra</h3>
+                        <p>Frontend Developer</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>StackFit</h3>
+                <p>Your one-stop destination for premium sportswear and shoes. Compare and find the perfect fit for your active lifestyle.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Brands</h4>
+                <ul>
+                    <li><a href="#">Nike</a></li>
+                    <li><a href="#">Adidas</a></li>
+                    <li><a href="#">Puma</a></li>
+                    <li><a href="#">Campus</a></li>
+                    <li><a href="#">All Brands</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a href="#">My Account</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 StackFit. All rights reserved.</p>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" title="Back to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="../js/script.js"></script>
+<script src="../js/user_preferences.js"></script>
+<script src="../js/currency.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const username = localStorage.getItem('stackfit_username');
+    const wishlistLink = document.getElementById('wishlist-link');
+    const cartLink = document.getElementById('cart-link');
+    const accountLink = document.getElementById('account-link');
+
+    if (username) {
+        wishlistLink.style.display = 'inline-block';
+        cartLink.style.display = 'inline-block';
+        accountLink.style.display = 'inline-block';
+    } else {
+        wishlistLink.style.display = 'none';
+        cartLink.style.display = 'none';
+        accountLink.style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>

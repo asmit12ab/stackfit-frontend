@@ -1,0 +1,32 @@
+<svg id="shoe-loader-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="150" height="60">
+  <g>
+    <!-- Shadow -->
+    <ellipse cx="100" cy="72" rx="60" ry="8" fill="#b0c4d6" opacity="0.32"/>
+    <!-- Sole -->
+    <rect x="32" y="60" width="136" height="12" rx="6" fill="#e0e0e0"/>
+    <rect x="38" y="66" width="124" height="5" rx="2.5" fill="#b0b0b0"/>
+    <!-- Main body -->
+    <path d="M44 60 Q36 38 70 24 Q120 2 172 38 Q184 46 168 60 Z" fill="#4a90e2"/>
+    <!-- Heel -->
+    <ellipse cx="58" cy="48" rx="12" ry="8" fill="#2d5fa7"/>
+    <!-- Toe cap -->
+    <ellipse cx="164" cy="48" rx="18" ry="13" fill="#fff" opacity="0.96"/>
+    <!-- Swoosh -->
+    <path d="M80 54 Q120 30 160 54" stroke="#fff" stroke-width="7" fill="none" opacity="0.85"/>
+    <path d="M90 54 Q120 40 150 54" stroke="#2980b9" stroke-width="3" fill="none" opacity="0.7"/>
+    <!-- Laces -->
+    <rect x="100" y="28" width="40" height="7" rx="3.5" fill="#fff"/>
+    <rect x="100" y="38" width="40" height="5" rx="2.5" fill="#fff"/>
+    <!-- Eyelets -->
+    <circle cx="110" cy="32" r="2" fill="#222"/>
+    <circle cx="120" cy="32" r="2" fill="#222"/>
+    <circle cx="130" cy="32" r="2" fill="#222"/>
+    <circle cx="140" cy="32" r="2" fill="#222"/>
+    <!-- Collar/ankle -->
+    <ellipse cx="60" cy="32" rx="10" ry="6" fill="#fff" opacity="0.85"/>
+    <!-- Panel lines for detail -->
+    <path d="M60 60 Q70 40 120 30 Q170 40 168 60" stroke="#2980b9" stroke-width="2" fill="none" opacity="0.5"/>
+    <!-- Extra accent -->
+    <ellipse cx="70" cy="40" rx="6" ry="3" fill="#fff" opacity="0.7"/>
+  </g>
+</svg>

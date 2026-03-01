@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - StackFit</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html"><h1>StackFit</h1></a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-icons">
+              
+                </div>
+                <div class="icon-link" id="account-link" style="display:none;"><a href="account.html"><i class="fas fa-user-circle"></i> Account</a></div>
+                <!-- <a href="wishlist.html" class="icon-link" id="wishlist-link" style="display:none;"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="cart.html" class="icon-link" id="cart-link" style="display:none;"><i class="fas fa-shopping-cart"></i> Cart</a> -->
+                <!-- <div class="icon-link" id="account-link" style="display:none;"><a href="account.html"><i class="fas fa-user-circle"></i> Account</a></div> -->
+            </div>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="categories/shoes.html">Shoes</a>
+                        <a href="categories/sportswear.html">Sportswear</a>
+                        <a href="categories/accessories.html">Accessories</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Brands <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="brands/nike.html">Nike</a>
+                        <a href="brands/adidas.html">Adidas</a>
+                        <a href="brands/puma.html">Puma</a>
+                        <a href="brands/campus.html">Campus</a>
+                    </div>
+                </li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="stores.html">Find Stores</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-form-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (window.location.hash === '#register') {
+                        document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+                        document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                        document.querySelector('[data-tab="register"]').classList.add('active');
+                        document.getElementById('register-form').classList.add('active');
+                    }
+                });
+                </script>
+                
+                <div class="auth-form-content">
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form active">
+                        <h2>Welcome Back</h2>
+                        <p class="auth-subtitle">Login to access your account</p>
+                        
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="login-email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="login-password" placeholder="Enter your password" required>
+                                <i class="fas fa-eye toggle-password"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="forgot-password.html" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn auth-btn">Login</button>
+                        
+                        <div class="social-login">
+                            <p>Or login with</p>
+                            <div class="social-buttons">
+                                <button type="button" class="social-btn google">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google">
+                                    Google
+                                </button>
+                                <button type="button" class="social-btn facebook">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook">
+                                    Facebook
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form id="register-form" class="auth-form">
+                        <h2>Create Account</h2>
+                        <p class="auth-subtitle">Register to join StackFit</p>
+                        
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="register-name" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="register-email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="register-password" placeholder="Create a password" required>
+                                <i class="fas fa-eye toggle-password"></i>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-indicator"></div>
+                                </div>
+                                <span class="strength-text">Password strength</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="register-confirm-password" placeholder="Confirm your password" required>
+                                <i class="fas fa-eye toggle-password"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="terms" required>
+                                <label for="terms">I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a></label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn auth-btn">Create Account</button>
+                        
+                        <div class="social-login">
+                            <p>Or register with</p>
+                            <div class="social-buttons">
+                                <button type="button" class="social-btn google">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google">
+                                    Google
+                                </button>
+                                <button type="button" class="social-btn facebook">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook">
+                                    Facebook
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="auth-image">
+                <img src="/./Images/log1.jpeg" alt="StackFit Authentication">
+                <div class="auth-image-content">
+                    <!-- <h2>Elevate Your Performance</h2> -->
+                    <p>Join StackFit for exclusive deals, personalized recommendations, and a seamless shopping experience.</p>
+                    <ul class="auth-benefits">
+                        <li><i class="fas fa-check-circle"></i> Exclusive member discounts</li>
+                        <li><i class="fas fa-check-circle"></i> Early access to new releases</li>
+                        <li><i class="fas fa-check-circle"></i> Free shipping on all orders</li>
+                        <li><i class="fas fa-check-circle"></i> Personalized product recommendations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>StackFit</h3>
+                <p>Your one-stop destination for premium sportswear and shoes. Compare, shop, and find the perfect fit for your active lifestyle.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="categories/shoes.html">Shoes</a></li>
+                    <li><a href="categories/sportswear.html">Sportswear</a></li>
+                    <li><a href="categories/accessories.html">Accessories</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="sale.html">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Brands</h4>
+                <ul>
+                    <li><a href="brands/nike.html">Nike</a></li>
+                    <li><a href="brands/adidas.html">Adidas</a></li>
+                    <li><a href="brands/puma.html">Puma</a></li>
+                    <li><a href="brands/campus.html">Campus</a></li>
+                    <li><a href="brands/all.html">All Brands</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="shipping.html">Shipping & Returns</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="profile.html">My Account</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="orders.html">Order History</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <!-- <i class="fab fa-cc-amazon-pay"></i> -->
+                    </div>
+            <p>&copy; 2025 StackFit. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/user_preferences.js?v=1"></script>
+    <script src="../js/currency.js?v=1"></script>
+    <script src="../js/chatbot.js?v=1"></script>
+    <script src="../js/auth.js?v=1"></script>
+    <script src="../js/product.js?v=1"></script>
+    <script src="../js/compare.js?v=1"></script>
+    <script src="../js/script.js?v=1"></script>
+    <script src="../js/register-toggle.js?v=1"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const username = localStorage.getItem('stackfit_username');
+    const wishlistLink = document.getElementById('wishlist-link');
+    const cartLink = document.getElementById('cart-link');
+    const accountLink = document.getElementById('account-link');
+
+    if (wishlistLink && cartLink && accountLink) {
+        if (username) {
+            wishlistLink.style.display = 'inline-block';
+            cartLink.style.display = 'inline-block';
+            accountLink.style.display = 'inline-block';
+        } else {
+            wishlistLink.style.display = 'none';
+            cartLink.style.display = 'none';
+            accountLink.style.display = 'none';
+        }
+    }
+
+    // Register form functionality: store user data in database
+    const registerForm = document.getElementById('register-form');
+    if (registerForm) {
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            // Optionally add confirm password check here
+            const response = await fetch('http://127.0.0.1:8000/api/register/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, email, password })
+            });
+            const data = await response.json();
+            if (response.ok) {
+                alert('Registration successful! You can now log in.');
+                // Optionally redirect to login page
+            } else {
+                alert('Registration failed: ' + JSON.stringify(data));
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Test Page</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .price-item:last-child {
+            border-bottom: none;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        select, button {
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header style="background-color: #333; color: white; padding: 10px 0; margin-bottom: 20px;">
+    <div style="max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0;">StackFit Test</h2>
+        <div>
+            <span>Currency: </span>
+            <strong class="current-currency">USD</strong>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1>Currency Conversion Test</h1>
+
+    <div class="test-section">
+        <h2>Basic Price Display</h2>
+        <div class="price-item"><span>Budget Item:</span> <span class="price" data-price="1999"></span></div>
+        <div class="price-item"><span>Mid-range Item:</span> <span class="price" data-price="4999"></span></div>
+        <div class="price-item"><span>Premium Item:</span> <span class="price" data-price="9999"></span></div>
+        <div class="price-item"><span>Luxury Item:</span> <span class="price" data-price="15999"></span></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Price with Discount</h2>
+        <div class="price-item"><span>Original Price:</span> <span class="price" data-price="5999"></span></div>
+        <div class="price-item"><span>Discounted Price (20% off):</span> <span class="price" data-price="4799"></span></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Product Comparison</h2>
+        <div class="price-item"><span>Product A:</span> <span class="price" data-price="3499"></span></div>
+        <div class="price-item"><span>Product B:</span> <span class="price" data-price="3999"></span></div>
+        <div class="price-item"><span>Product C:</span> <span class="price" data-price="2999"></span></div>
+    </div>
+
+    <div class="controls">
+        <label for="currency-selector">Select Currency:</label>
+        <select id="currency-selector">
+            <option value="INR">INR (₹)</option>
+        </select>
+        <button id="apply-currency">Apply</button>
+    </div>
+
+    <a href="../index.html" class="back-link">Back to Home</a>
+</div>
+
+<script>
+    const currencyRates = {
+        USD: 1,
+        INR: 83.2
+    };
+
+    const currencySymbols = {
+        USD: "$",
+        INR: "₹"
+    };
+
+    let currentCurrency = localStorage.getItem("selectedCurrency") || "USD";
+
+    function updatePrices() {
+        const rate = currencyRates[currentCurrency];
+        const symbol = currencySymbols[currentCurrency];
+
+        document.querySelectorAll('.price').forEach(el => {
+            const basePrice = parseFloat(el.getAttribute('data-price'));
+            if (!isNaN(basePrice)) {
+                el.textContent = symbol + (basePrice * rate).toFixed(2);
+            }
+        });
+
+        document.querySelector('.current-currency').textContent = currentCurrency;
+    }
+
+    document.getElementById('apply-currency').addEventListener('click', () => {
+        const selected = document.getElementById('currency-selector').value;
+        if (currencyRates[selected]) {
+            currentCurrency = selected;
+            localStorage.setItem("selectedCurrency", selected);
+            updatePrices();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', updatePrices);
+</script>
+
+</body>
+</html>
