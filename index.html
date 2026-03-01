@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackFit - Ultimate Shoe and Sportswear Hub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/comparison-benefits.css">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+</head>
+<body>
+        <!-- Shoe Loader Overlay -->
+        <div id="shoe-loader-overlay">
+            <div class="shoe-loader-center">
+            <div class="stackfit-logo-loader">StackFit</div>
+            </div>
+        </div>
+        <!-- Header Section -->
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html"><h1>StackFit</h1></a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+                <div id="user-profile" class="icon-link dropdown" style="display:none; position: relative; cursor: pointer;">
+                    <i class="fas fa-user-circle"></i> <span id="user-name"></span> <i class="fas fa-caret-down"></i>
+                    <div id="user-dropdown" class="dropdown-content" style="display:none; position: absolute; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.15); right: 0; min-width: 200px; z-index: 1000;">
+                        <a href="#" id="account-manage" style="display: block; padding: 8px 12px; color: black; text-decoration: none;">Account Management</a>
+                        <a href="#" id="subscription-plan" style="display: block; padding: 8px 12px; color: black; text-decoration: none;">Subscription Plan</a>
+                        <a href="#" id="logout-link" style="display: block; padding: 8px 12px; color: black; text-decoration: none; border-top: 1px solid #eee;">Logout</a>
+                    </div>
+                </div>
+                <a href="pages/login.html" id="login-link" class="icon-link"><i class="fas fa-user-circle"></i> Login</a>
+                
+                <!-- Account Management Modal -->
+                <div id="account-modal" class="modal" style="display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
+                    <div class="modal-content" style="background-color: white; margin: 15% auto; padding: 20px; border-radius: 5px; width: 80%; max-width: 500px;">
+                        <span class="close" style="float: right; cursor: pointer; font-size: 24px;">&times;</span>
+                        <h2>Account Management</h2>
+                        <div class="account-details" style="margin-top: 20px;">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label>Username:</label>
+                                <input type="text" id="account-username" disabled style="width: 100%; padding: 8px; margin-top: 5px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label>Email:</label>
+                                <input type="email" id="account-email" style="width: 100%; padding: 8px; margin-top: 5px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label>Phone Number:</label>
+                                <input type="tel" id="account-phone" style="width: 100%; padding: 8px; margin-top: 5px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <button id="change-password-btn" style="padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Change Password</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Subscription Plan Modal -->
+                <div id="subscription-modal" class="modal" style="display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
+                    <div class="modal-content" style="background-color: white; margin: 15% auto; padding: 20px; border-radius: 5px; width: 80%; max-width: 500px;">
+                        <span class="close" style="float: right; cursor: pointer; font-size: 24px;">&times;</span>
+                        <h2>Your Subscription Plan</h2>
+                        <div class="subscription-details" style="margin-top: 20px;">
+                            <p>Current Plan: <span id="current-plan">Free</span></p>
+                            <p>Status: <span id="plan-status">Active</span></p>
+                            <p>Next Billing Date: <span id="next-billing">N/A</span></p>
+                            <button id="upgrade-plan-btn" style="padding: 8px 16px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 15px;">Upgrade Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- <a href="pages/wishlist.html" class="icon-link" id="wishlist-link" style="display:none;"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="pages/cart.html" class="icon-link" id="cart-link" style="display:none;"><i class="fas fa-shopping-cart"></i> Cart</a> -->
+            </div>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="pages/categories/shoes.html">Shoes</a>
+                        <a href="pages/categories/sportswear.html">Sportswear</a>
+                        <a href="pages/categories/accessories.html">Accessories</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Brands <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="pages/brands/nike.html">Nike</a>
+                        <a href="pages/brands/adidas.html">Adidas</a>
+                        <a href="pages/brands/puma.html">Puma</a>
+                        <a href="pages/brands/campus.html">Campus</a>
+                    </div>
+                </li>
+                <li><a href="pages/compare.html">Compare</a></li>
+                <li><a href="pages/about.html">About Us</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const username = localStorage.getItem('stackfit_username');
+    const userProfile = document.getElementById('user-profile');
+    const userNameSpan = document.getElementById('user-name');
+    const loginLink = document.getElementById('login-link');
+    const userDropdown = document.getElementById('user-dropdown');
+    const logoutLink = document.getElementById('logout-link');
+
+    // Account Management Modal Elements
+    const accountManageLink = document.getElementById('account-manage');
+    const accountModal = document.getElementById('account-modal');
+    const accountUsername = document.getElementById('account-username');
+    const accountEmail = document.getElementById('account-email');
+    const accountPhone = document.getElementById('account-phone');
+    
+    // Subscription Modal Elements
+    const subscriptionLink = document.getElementById('subscription-plan');
+    const subscriptionModal = document.getElementById('subscription-modal');
+
+    // Close buttons
+    const closeButtons = document.getElementsByClassName('close');
+
+    if (username) {
+        userNameSpan.textContent = username;
+        userProfile.style.display = 'inline-block';
+        loginLink.style.display = 'none';
+        
+        // Set account details
+        accountUsername.value = username;
+        accountEmail.value = localStorage.getItem('stackfit_email') || '';
+        accountPhone.value = localStorage.getItem('stackfit_phone') || '';
+    } else {
+        userProfile.style.display = 'none';
+        loginLink.style.display = 'inline-block';
+    }
+
+    // Toggle dropdown on user profile click
+    userProfile.addEventListener('click', function(e) {
+        e.stopPropagation();
+        userDropdown.style.display = userDropdown.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Account Management Modal
+    accountManageLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        accountModal.style.display = 'block';
+        userDropdown.style.display = 'none';
+    });
+
+    // Subscription Plan Modal
+    subscriptionLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        subscriptionModal.style.display = 'block';
+        userDropdown.style.display = 'none';
+    });
+
+    // Close modals when clicking the close button
+    Array.from(closeButtons).forEach(button => {
+        button.addEventListener('click', function() {
+            accountModal.style.display = 'none';
+            subscriptionModal.style.display = 'none';
+        });
+    });
+
+    // Close modals when clicking outside
+    window.addEventListener('click', function(e) {
+        if (e.target === accountModal) {
+            accountModal.style.display = 'none';
+        }
+        if (e.target === subscriptionModal) {
+            subscriptionModal.style.display = 'none';
+        }
+        if (!userProfile.contains(e.target)) {
+            userDropdown.style.display = 'none';
+        }
+    });
+
+    // Save account changes
+    accountEmail.addEventListener('change', function() {
+        localStorage.setItem('stackfit_email', this.value);
+    });
+
+    accountPhone.addEventListener('change', function() {
+        localStorage.setItem('stackfit_phone', this.value);
+    });
+
+    // Logout handler
+    logoutLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('stackfit_username');
+        localStorage.removeItem('stackfit_email');
+        localStorage.removeItem('stackfit_phone');
+        location.reload();
+    });
+});
+</script>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ELEVATE YOUR PERFORMANCE</h1>
+            <p>Smart Shopping Starts with the Right Comparison</p>
+            <div class="hero-buttons">
+                <a href="pages/compare.html" class="btn primary-btn">Compare Shoes</a>
+                <a href="pages/compare.html" class="btn secondary-btn">Compare Sportswear</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="section-title">
+            <h2>Featured Products</h2>
+            <p>Discover our top picks for this season</p>
+        </div>
+        <div class="product-container">
+            <div class="product-card">
+                <div class="product-badge">New</div>
+                <div class="product-image">
+                    <img src="https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/e6da41fa-1be4-4ce5-b89c-22be4f1f02d4/air-force-1-07-mens-shoes-5QFp5Z.png" alt="Nike Air Force 1">
+                    <div class="product-actions">
+                        <button class="action-btn" title="Compare"><i class="fas fa-exchange-alt"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Nike Air Force 1</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(120)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹9,199.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge sale">-20%</div>
+                <div class="product-image">
+                    <img src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/09c5ea6df1bd4be6baaaac5e003e7047_9366/Forum_Low_Shoes_White_FY7756_01_standard.jpg" alt="Adidas Forum Low">
+                    <div class="product-actions">
+                        <button class="action-btn" title="Compare"><i class="fas fa-exchange-alt"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Adidas Forum Low</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(95)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="old-price">₹8,499.00</span>
+                        <span class="current-price">₹6,799.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/374915/01/sv01/fnd/IND/fmt/png/Rebound-Joy-SoftFoam+-Shoes" alt="Puma Rebound Joy">
+                    <div class="product-actions">
+                        <button class="action-btn" title="Compare"><i class="fas fa-exchange-alt"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Puma Rebound Joy</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(78)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹5,799</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Trending</div>
+                <div class="product-image">
+                    <img src="https://www.campusshoes.com/cdn/shop/files/STACK-22G-1065-WHT-OLIVE-BLK_2_1080x.jpg?v=1754126780" alt="Campus STACK White Men's Sneakers">
+                    <div class="product-actions">
+                        <button class="action-btn" title="Compare"><i class="fas fa-exchange-alt"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Campus STACK White Men's Sneakers</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <i class="far fa-star"></i>
+                        <span>(45)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹4,299</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="view-more">
+            <a href="pages/categories/shoes.html" class="btn primary-btn">View More Products</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-title">
+            <h2>Compare By Category</h2>
+            <p>Find what you're looking for</p>
+        </div>
+        <div class="categories-container">
+            <div class="category-card">
+                <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/skwgyqrbfzhu6uyeh0gg/air-zoom-pegasus-40-running-shoes-zD8H1c.png" alt="Running Shoes">
+                <div class="category-info">
+                    <h3>Running Shoes</h3>
+                    <a href="pages/categories/shoes.html#running" class="btn outline-btn">Compare Now</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="./Images/sportswear2.jpeg" alt="StackFit Logo">
+                <div class="category-info">
+                    <h3>Sportswear</h3>
+                    <a href="pages/categories/sportswear.html#hoodies" class="btn outline-btn">Compare Now</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://assets.myntassets.com/h_720,q_90,w_540/v1/assets/images/31085287/2024/12/9/d03272c2-2f4d-484b-994c-e4fda12468cc1733752863467-Puma-Men-Mid-Rise-Track-Pants-1601733752863029-1.jpg" alt="Track Pants">
+                <div class="category-info">
+                    <h3>Track Pants</h3>
+                    <a href="pages/categories/sportswear.html#pants" class="btn outline-btn">Compare Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <div class="section-title">
+            <h2>Top Brands</h2>
+            <p>Shop from your favorite brands</p>
+        </div>
+        <div class="brands-container">
+            <a href="pages/brands/nike.html" class="brand-card">
+                <img src="https://1000logos.net/wp-content/uploads/2021/11/Nike-Logo.png" alt="Nike">
+            </a>
+            <a href="pages/brands/adidas.html" class="brand-card">
+                <img src="https://1000logos.net/wp-content/uploads/2019/06/Adidas-Logo-1991.jpg" alt="Adidas">
+            </a>
+            <a href="pages/brands/puma.html" class="brand-card">
+                <img src="https://1000logos.net/wp-content/uploads/2017/05/PUMA-logo.jpg" alt="Puma">
+            </a>
+            <a href="pages/brands/campus.html" class="brand-card">
+                <img src="https://www.campusshoes.com/cdn/shop/files/logo-withour-r_220x.jpg?v=1728559644" alt="Campus">
+            </a>
+        </div>
+    </section>
+
+    <!-- Compare Products Section -->
+    <section class="compare-section">
+        <div class="compare-container">
+            <div class="compare-content">
+                <h2>Compare Products</h2>
+                <p>Find the perfect fit for your needs by comparing products across different brands, prices, and features.</p>
+                <a href="pages/compare.html" class="btn primary-btn">Start Comparing</a>
+            </div>
+            <div class="compare-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Compare Products">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Our Comparison Tool Section -->
+    <section class="comparison-tool-benefits">
+        <div class="section-title">
+            <h2>Why Choose Our Comparison Tool?</h2>
+            <p>Make informed decisions with our powerful comparison features</p>
+        </div>
+        <div class="benefits-container">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <span>5+</span>
+                </div>
+                <h3>E-commerce Sites</h3>
+                <p>Compare prices across multiple platforms</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <span>Real-time</span>
+                </div>
+                <h3>Price Updates</h3>
+                <p>Get the latest pricing information</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <span>1M+</span>
+                </div>
+                <h3>Products Compared</h3>
+                <p>Extensive database of products</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <span>24/7</span>
+                </div>
+                <h3>Price Monitoring</h3>
+                <p>Track prices around the clock</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>What Our Customers Say</h2>
+            <p>Experience the power of smart comparison</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The comparison feature helped me find the perfect running shoes for my marathon training. The detailed reviews and side-by-side comparisons made the decision easy!"</p>
+                <div class="testimonial-author">
+                    <img src="./Images/marathon runner.avif" alt="Paula J.">
+                    <div>
+                        <h4>Paula Jane Radcliffe</h4>
+                        <p>Marathon Runner</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"The price comparison tool saved me so much money! I was able to compare prices across different stores and found the best deal on my favorite workout gear."</p>
+                <div class="testimonial-author">
+                    <img src="./Images/simeon panda.jpeg" alt="Simeon P.">
+                    <div>
+                        <h4>Simeon Panda</h4>
+                        <p>Fitness Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"As a professional athlete, I need the best equipment. The comparison tool helps me analyze different products' features and make informed decisions about my gear investments."</p>
+                <div class="testimonial-author">
+                    <img src="./Images/Tajinderpal Singh Toor.avif" alt="Biswo K.">
+                    <div>
+                        <h4>Tajinderpal Singh Toor</h4>
+                        <p>Professional Athlete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <div class="newsletter-content">
+                <h2>Stay Updated with Product Comparisons</h2>
+                <p>Get the latest updates on new product comparisons, price alerts, and exclusive comparison features to make smarter buying decisions.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-icon" id="chatbot-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h3>StackFit Assistant</h3>
+                <button id="close-chatbot"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    <p>Hi there! 👋 How can I help you today?</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="user-input" placeholder="Type your message...">
+                <button id="send-message"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+   <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>StackFit</h3>
+                <p>Your one-stop destination for premium sportswear and shoes. Compare and find the perfect fit for your active lifestyle.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Brands</h4>
+                <ul>
+                    <li><a href="#">Nike</a></li>
+                    <li><a href="#">Adidas</a></li>
+                    <li><a href="#">Puma</a></li>
+                    <li><a href="#">Campus</a></li>
+                    <li><a href="#">All Brands</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a href="#">My Account</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 StackFit. All rights reserved.</p>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+            </div>
+        </div>
+    </footer>
+    <!-- JavaScript -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/chatbot.js"></script>
+    <script src="./js/user_preferences.js"></script>
+    <script src="./js/currency.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/payment.js"></script>
+    <script src="./js/subscription.js"></script>
+    <script src="./js/init_payment_button.js"></script>
+</body>
+<script>
+// Modern shoe loader animation logic
+window.addEventListener('DOMContentLoaded', function() {
+    const loader = document.getElementById('shoe-loader-overlay');
+    setTimeout(() => {
+        loader.classList.add('hide');
+        setTimeout(() => loader.style.display = 'none', 600);
+    }, 1200); // Show loader for at least 1.2s
+});
+</script>
+</html>
+</body>
+</html>
